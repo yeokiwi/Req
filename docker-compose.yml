@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: req
+      POSTGRES_USER: req
+      POSTGRES_PASSWORD: req
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U req -d req"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db_test:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: req_test
+      POSTGRES_USER: req
+      POSTGRES_PASSWORD: req
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U req -d req_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

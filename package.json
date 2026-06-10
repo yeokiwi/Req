@@ -1,0 +1,19 @@
+{
+  "name": "req",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Standalone requirement management software",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @req/server --filter @req/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @req/server db:migrate",
+    "db:seed": "pnpm --filter @req/server db:seed"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
